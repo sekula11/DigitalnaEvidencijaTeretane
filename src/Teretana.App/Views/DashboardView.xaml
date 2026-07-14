@@ -1,0 +1,37 @@
+<UserControl x:Class="Teretana.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="4">
+            <DockPanel Margin="8,10" LastChildFill="False">
+                <TextBlock Text="Pregled poslovanja" FontSize="24" FontWeight="SemiBold" DockPanel.Dock="Left"/>
+                <Button Content="Osvježi" Command="{Binding RefreshCommand}" DockPanel.Dock="Right"
+                        Style="{StaticResource SecondaryButton}" Margin="16,0,0,0"/>
+            </DockPanel>
+            <UniformGrid Columns="4">
+                <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="AKTIVNI ČLANOVI SA VAŽEĆIM ČLANARINAMA" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/><TextBlock Text="{Binding ActiveMembers}" FontSize="32" FontWeight="Bold" Foreground="#15803D"/></StackPanel></Border>
+                <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="ISTEKLE ČLANARINE" Foreground="{StaticResource MutedBrush}"/><TextBlock Text="{Binding ExpiredMemberships}" FontSize="32" FontWeight="Bold" Foreground="#B42318"/></StackPanel></Border>
+                <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="ISTIČU ZA 7 DANA" Foreground="{StaticResource MutedBrush}"/><TextBlock Text="{Binding ExpiringSoon}" FontSize="32" FontWeight="Bold" Foreground="#B45309"/></StackPanel></Border>
+                <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="PRIHOD OVOG MJESECA" Foreground="{StaticResource MutedBrush}"/><TextBlock Text="{Binding MonthlyRevenue, StringFormat={}{0:N2} KM}" FontSize="28" FontWeight="Bold" Foreground="#1D4ED8"/></StackPanel></Border>
+            </UniformGrid>
+            <Border Style="{StaticResource Card}" Margin="8,18,8,8">
+                <StackPanel>
+                    <TextBlock Text="Prihod u posljednjih 6 mjeseci" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                    <ItemsControl ItemsSource="{Binding RevenueByMonth}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,5">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="90"/><ColumnDefinition/><ColumnDefinition Width="110"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Month}" VerticalAlignment="Center"/>
+                                    <ProgressBar Grid.Column="1" Height="18" Maximum="1000" Value="{Binding Amount}"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding Amount, StringFormat={}{0:N2} KM}" HorizontalAlignment="Right"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Skala grafikona: 0–1000 KM" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="90,6,0,0"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
